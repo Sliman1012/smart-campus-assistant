@@ -1,0 +1,20 @@
+# Environment & secrets
+.env
+*.key
+*api key*.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+venv/
+.venv/
+
+# Database & logs
+backend/campus.db
+backend/logs/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <header>
+    <div class="logo-wrap">🎓</div>
+    <div class="title-wrap">
+      <h1>Smart Campus Assistant</h1>
+      <p>Ask about exams, lecturers, offices &amp; more</p>
+    </div>
+    <div class="prompt-toggle">
+      <span class="toggle-label">Prompt</span>
+      <button class="ptBtn active" id="btnV1" onclick="setPrompt('v1')">V1</button>
+      <button class="ptBtn"        id="btnV2" onclick="setPrompt('v2')">V2</button>
+    </div>
+  </header>
+
+  <!-- Chat -->
+  <div id="chat">
+    <div class="welcome" id="welcome">
+      <div class="welcome-icon">💬</div>
+      <h2>How can I help you today?</h2>
+      <p>Ask about exams, lecturer office hours,<br>campus locations, or technical issues.</p>
+    </div>
+  </div>
+
+  <!-- Quick suggestions -->
+  <div class="suggestions">
+    <button class="suggestion" onclick="ask('What are Dr. Sarah Cohen\'s office hours?')">Dr. Cohen office hours</button>
+    <button class="suggestion" onclick="ask('When is the Algorithms exam?')">Algorithms exam</button>
+    <button class="suggestion" onclick="ask('Who teaches Database Systems?')">Database Systems staff</button>
+    <button class="suggestion" onclick="ask('Where is the CS department?')">CS department</button>
+    <button class="suggestion" onclick="ask('What are the library hours?')">Library hours</button>
+  </div>
+
+  <!-- Input -->
+  <div class="input-area">
+    <input id="input" type="text" placeholder="Ask a question…" autocomplete="off" />
+    <button id="sendBtn" onclick="sendQuestion()" title="Send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+
+</div>
+
+<script>
+  const API = 'http://127.0.0.1:8000';
+
+  const chatEl  = document.getElementById('chat');
+  const inputEl = document.getElementById('input');
+  const sendBtn = document.getElementById('sendBtn');
+
+  let promptVersion = 'v1';
+
+  /* ── Prompt version toggle ── */
+  function setPrompt(v) {
+    promptVersion = v;
+    document.getElementById('btnV1').classList.toggle('active', v === 'v1');
+    document.getElementById('btnV2').classList.toggle('active', v === 'v2');
+
+    const notice = document.createElement('div');
+    notice.className = 'switch-notice';
+    notice.textContent = v === 'v1'
+      ? '— Switched to V1: structured prompt —'
+      : '— Switched to V2: minimal (exam dates only) —';
+    chatEl.appendChild(notice);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  /* ── Keyboard: Enter to send ── */
+  inputEl.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !sendBtn.disabled) sendQuestion();
+  });
+
+  /* ── Quick suggestion ── */
+  function ask(text) {
+    inputEl.value = text;
+    sendQuestion();
+  }
+
+  /* ── Append a message bubble ── */
+  function appendMessage(role, text, meta = {}) {
+    const welcome = document.getElementById('welcome');
+    if (welcome) welcome.remove();
+
+    const msg = document.createElement('div');
+    msg.className = `message ${role}` + (meta.is_fallback ? ' fallback' : '');
+
+    /* Avatar */
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = role === 'user' ? '👤' : '🤖';
+
+    /* Content wrapper */
+    const content = document.createElement('div');
+    content.className = 'msg-content';
+
+    /* Bubble */
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.textContent = text;
+    content.appendChild(bubble);
+
+    /* Meta row (badges) */
+    if (role === 'bot') {
+      const metaRow = document.createElement('div');
+      metaRow.className = 'msg-meta';
+
+      if (meta.intent) {
+        const badge = document.createElement('span');
+        badge.className = 'intent-badge';
+        badge.textContent = meta.intent.replace(/_/g, ' ');
+        metaRow.appendChild(badge);
+      }
+
+      if (meta.response_time_seconds !== undefined) {
+        const timeBadge = document.createElement('span');
+        timeBadge.className = 'time-badge';
+        timeBadge.textContent = `⏱ ${meta.response_time_seconds}s`;
+        metaRow.appendChild(timeBadge);
+      }
+
+      if (meta.is_fallback) {
+        const fb = document.createElement('span');
+        fb.className = 'fallback-badge';
+        fb.textContent = 'fallback';
+        metaRow.appendChild(fb);
+      }
+
+      if (metaRow.children.length) content.appendChild(metaRow);
+    }
+
+    msg.appendChild(avatar);
+    msg.appendChild(content);
+    chatEl.appendChild(msg);
+    chatEl.scrollTop = chatEl.scrollHeight;
+    return msg;
+  }
+
+  /* ── Typing indicator ── */
+  function showTyping() {
+    const msg = document.createElement('div');
+    msg.className = 'message bot typing';
+    msg.id = 'typing';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = '🤖';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+
+    msg.appendChild(avatar);
+    msg.appendChild(bubble);
+    chatEl.appendChild(msg);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  function removeTyping() {
+    const el = document.getElementById('typing');
+    if (el) el.remove();
+  }
+
+  /* ── Main send flow ── */
+  async function sendQuestion() {
+    const question = inputEl.value.trim();
+    if (!question) return;
+
+    inputEl.value = '';
+    sendBtn.disabled = true;
+
+    appendMessage('user', question);
+    showTyping();
+
+    try {
+      const res = await fetch(`${API}/ask`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, prompt_version: promptVersion }),
+      });
+
+      removeTyping();
+
+      if (!res.ok) {
+        const err = await res.json();
+        appendMessage('bot', `Error: ${err.detail || 'Something went wrong.'}`);
+      } else {
+        const data = await res.json();
+        appendMessage('bot', data.answer, {
+          intent: data.intent,
+          is_fallback: data.is_fallback,
+          response_time_seconds: data.response_time_seconds,
+        });
+      }
+    } catch {
+      removeTyping();
+      appendMessage('bot', 'Could not connect to the backend. Make sure the server is running on port 8000.');
+    } finally {
+      sendBtn.disabled = false;
+      inputEl.focus();
+    }
+  }
+</script>
+
+</body>
+</html>

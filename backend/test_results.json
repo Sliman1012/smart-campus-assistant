@@ -1,0 +1,80 @@
+[
+  {
+    "question": "What are Dr. Sarah Cohen office hours?",
+    "intent": "lecturer_info",
+    "answer": "Dr. Sarah Cohen's office hours are:\n\n- **Sunday: 10:00-12:00**\n- **Tuesday: 14:00-16:00**\n\nYou can find her in **Building A, Room 204**. If you need to reach her, her email is s.cohen@campus.ac.il or phone 03-1234101.",
+    "is_fallback": false
+  },
+  {
+    "question": "When is the Algorithms final exam?",
+    "intent": "exam_info",
+    "answer": "The **Algorithms** final exam is scheduled for:\n\n- **Date:** April 17, 2026\n- **Time:** 09:00\n- **Location:** Hall 3\n- **Duration:** 180 minutes (3 hours)\n\nThe exam is taught by Prof. David Levi. Good luck with your studying!",
+    "is_fallback": false
+  },
+  {
+    "question": "Who teaches Database Systems?",
+    "intent": "lecturer_info",
+    "answer": "Dr. Noa Ben-David teaches Database Systems (CS401).\n\n**Contact Information:**\n- **Email:** n.bendavid@campus.ac.il\n- **Office:** Building A, Room 218\n- **Office Hours:** Monday 14:00-16:00, Tuesday 10:00-12:00\n- **Phone:** 03-1234105\n\nThe final exam for this course is scheduled for April 22, 2026 at 11:00 in Hall 3.",
+    "is_fallback": false
+  },
+  {
+    "question": "Where is the Computer Science department?",
+    "intent": "general_info",
+    "answer": "The Computer Science department offices are located in **Building A, floors 2 and 3**. The department secretary is in **Room 200**.\n\nIf you're looking for a specific lecturer, I can also help you find their office location and contact information!",
+    "is_fallback": false
+  },
+  {
+    "question": "What are the library opening hours?",
+    "intent": "general_info",
+    "answer": "The campus library is open:\n\n- **Sunday to Thursday**: 08:00 - 22:00\n- **Friday**: 08:00 - 14:00\n- **Saturday & Public Holidays**: Closed\n\nIs there anything else you'd like to know about campus facilities?",
+    "is_fallback": false
+  },
+  {
+    "question": "Where is Prof. David Levi office?",
+    "intent": "office_location",
+    "answer": "Prof. David Levi's office is located in **Building A, Room 310**.\n\nHis office hours are:\n- **Monday**: 09:00-11:00\n- **Thursday**: 13:00-15:00\n\nYou can also reach him at:\n- **Email**: d.levi@campus.ac.il\n- **Phone**: 03-1234102",
+    "is_fallback": false
+  },
+  {
+    "question": "When is the Calculus 1 exam?",
+    "intent": "exam_info",
+    "answer": "The **Calculus 1** exam is scheduled for:\n\n- **Date:** April 8, 2026\n- **Time:** 10:00 AM\n- **Location:** Hall 4\n- **Duration:** 120 minutes\n\nThis is the final exam taught by Dr. Miriam Shapiro. Good luck with your studying! 📚",
+    "is_fallback": false
+  },
+  {
+    "question": "What courses does Dr. Noa Ben-David teach?",
+    "intent": "lecturer_info",
+    "answer": "Dr. Noa Ben-David teaches the following courses:\n\n1. **Database Systems** (CS401)\n2. **Software Engineering** (CS402)\n\nYou can reach her at:\n- **Email:** n.bendavid@campus.ac.il\n- **Office:** Building A, Room 218\n- **Office Hours:** Monday 14:00-16:00, Tuesday 10:00-12:00\n- **Phone:** 03-1234105",
+    "is_fallback": false
+  },
+  {
+    "question": "Where can I find the exam halls?",
+    "intent": "exam_info",
+    "answer": "The exam halls are located in the following buildings:\n\n- **Hall 1 & Hall 2**: Main Building, basement floor\n- **Hall 3**: Building D, ground floor\n- **Hall 4**: Building B, ground floor\n\nIf you need a campus map to help you navigate to these locations, you can find one at the main entrance, the student affairs office, or online at campus.ac.il/map.\n\nIs there a specific exam you're looking for? I can help you find the location and time!",
+    "is_fallback": false
+  },
+  {
+    "question": "How do I register for courses?",
+    "intent": "general_info",
+    "answer": "Course registration is done through the student portal at **portal.campus.ac.il**. \n\nHere are the key details:\n- **Registration opens** two weeks before each semester\n- If you need help, contact the **registrar's office** at **registrar@campus.ac.il**\n- The registrar's office is located in the **Main Building, Room 105** and is open Sunday to Thursday, 09:00-14:00\n\nIs there anything else you'd like to know about course registration or other campus services?",
+    "is_fallback": false
+  },
+  {
+    "question": "What is the WiFi password?",
+    "intent": "general_info",
+    "answer": "I'm not sure I have the right information for that. I can help you with lecturer info, exam schedules, office locations, course staff, and general campus questions.",
+    "is_fallback": true
+  },
+  {
+    "question": "When is the exam?",
+    "intent": "exam_info",
+    "answer": "I'd be happy to help you find exam information! However, you have several exams coming up. Could you please specify which exam you're asking about? \n\nHere are some options:\n- **Which course?** (e.g., Introduction to Programming, Data Structures, Algorithms, Calculus 1, etc.)\n- **Which type?** (Midterm or Final)\n\nOnce you let me know, I can give you the exact date, time, and location! 📅",
+    "is_fallback": false
+  },
+  {
+    "question": "מה שעות הקבלה של ד\"ר כהן?",
+    "intent": "lecturer_info",
+    "answer": "ד\"ר שרה כהן (Dr. Sarah Cohen) מהמחלקה למדעי המחשב זמינה בשעות הקבלה הבאות:\n\n- **ראשון**: 10:00-12:00\n- **שלישי**: 14:00-16:00\n\nמשרדה נמצא בבניין A, חדר 204.\n\nאם יש לך שאלות נוספות או תוכן לתאום פגישה, אתה יכול ליצור איתה קשר בדוא\"ל: s.cohen@campus.ac.il או בטלפון: 03-1234101",
+    "is_fallback": false
+  }
+]
