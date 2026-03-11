@@ -1,161 +1,112 @@
-# Smart Campus Assistant
+# 🎓 Smart Campus Assistant
 
-An AI-powered chat assistant that helps students get information about their campus — lecturers, exam schedules, office locations, and technical issues.
+> An AI-powered campus information chatbot built with FastAPI and Claude AI.
+> סייען קמפוס חכם מבוסס בינה מלאכותית, בנוי עם FastAPI ו-Claude AI.
 
 ---
 
-## Architecture
+## 📋 Description | תיאור
+
+Smart Campus Assistant is a REST API that answers student questions about campus life — lecturers, exams, office locations, and more.
+
+The system classifies the student's intent, queries a local SQLite database, and generates a context-aware answer using Anthropic's Claude AI model.
+
+**סייען הקמפוס החכם** הוא API שעונה על שאלות סטודנטים — מרצים, מבחנים, מיקומי משרדים ועוד. המערכת מסווגת את כוונת הסטודנט, שולפת נתונים ממסד נתונים מקומי, ומייצרת תשובה חכמה באמצעות מודל Claude AI.
+
+---
+
+## 🏗️ Architecture | ארכיטקטורה
 
 ```
 smart-campus-assistant/
-├── backend/                  # Python / FastAPI service
-│   ├── main.py               # App entry point, CORS setup
-│   ├── routes.py             # POST /ask, GET /health
-│   ├── ai.py                 # All Claude API calls (classify + generate)
-│   ├── prompts.py            # System prompts (v1, v2) and intent categories
-│   ├── models.py             # Pydantic request/response schemas
-│   ├── config.py             # Anthropic client initialisation
-│   ├── database.py           # SQLite helpers (load_lecturers, load_exams, load_faqs)
-│   ├── mock_data.py          # Seed data inserted into campus.db on startup
-│   ├── campus.db             # SQLite database (auto-created)
-│   ├── logs/ai.log           # Request / response log (auto-created)
-│   └── tests/
-│       ├── test_ai.py        # Unit tests for classify_intent & generate_answer
-│       ├── test_prompts.py   # Unit tests for prompt strings and categories
-│       └── test_routes.py    # Integration tests for FastAPI endpoints
 ├── frontend/
-│   ├── index.html            # Chat UI (vanilla JS, no build step)
-│   └── style.css
+│   ├── index.html          # Chat UI (HTML + JS)
+│   └── style.css           # Styles
+├── backend/
+│   ├── main.py             # FastAPI app entry point
+│   ├── routes.py           # HTTP endpoints (/ask, /health)
+│   ├── ai.py               # Claude API calls (classify + generate)
+│   ├── prompts.py          # System prompts V1 and V2
+│   ├── models.py           # Pydantic request/response models
+│   ├── config.py           # API key and model configuration
+│   ├── database.py         # SQLite database setup and queries
+│   ├── mock_data.py        # Seed data (lecturers, exams, FAQs)
+│   ├── requirements.txt    # Python dependencies
+│   └── tests/
+│       ├── test_ai.py      # Unit tests for AI functions
+│       ├── test_prompts.py # Unit tests for prompts
+│       └── test_routes.py  # Integration tests for endpoints
 ├── docs/
-│   ├── SRS.docx              # System requirements specification
-│   └── test_report.md        # AI experiment report (10 Q&A, prompt comparison, failures)
-├── Dockerfile                # Backend image
-├── docker-compose.yml        # Runs backend + frontend together
+│   ├── SRS.docx            # System requirements specification
+│   └── test_report.md      # AI experiment report
+├── Dockerfile              # Multi-stage Docker image (backend)
+├── docker-compose.yml      # Runs backend + frontend together
 └── README.md
 ```
 
-### Request flow
-
+**Request Flow | זרימת בקשה:**
 ```
-Browser (index.html)
-       │  POST /ask  { question, prompt_version }
-       ▼
-FastAPI (routes.py)
-       │  1. Validate input
-       │  2. classify_intent()  → one fast Claude call → category string
-       │  3. generate_answer()  → streaming Claude call → answer text
-       ▼
-Claude API (claude-haiku-4-5)
-       │
-       ▼
-AskResponse { question, intent, answer, is_fallback, response_time_seconds }
-       │
-       ▼
-Browser — renders bubble with intent badge, time badge, fallback badge
+Student Question
+      ↓
+  routes.py  →  classify_intent()  →  Claude (fast call)
+      ↓
+  generate_answer()  →  Claude (streaming)
+      ↓
+  Structured Response (JSON)
 ```
 
 ---
 
-## Installation & Running
+## ⚙️ Installation | התקנה
 
-### Requirements
-
+### Prerequisites | דרישות מקדימות
 - Python 3.10+
-- An [Anthropic API key](https://console.anthropic.com/)
+- Anthropic API Key
 
-### 1. Clone / open the project
+### Steps | שלבים
 
+**1. Clone the repository | שכפול הפרויקט**
 ```bash
+git clone https://github.com/Sliman1012/smart-campus-assistant.git
 cd smart-campus-assistant
 ```
 
-### 2. Create a virtual environment and install dependencies
-
+**2. Install dependencies | התקנת תלויות**
 ```bash
 cd backend
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# macOS / Linux:
-source venv/bin/activate
-
-pip install fastapi uvicorn anthropic python-dotenv pydantic pytest httpx
+pip install -r requirements.txt
 ```
 
-### 3. Set environment variables
+**3. Set up environment variables | הגדרת משתני סביבה**
 
-Create `backend/.env`:
-
+Create a `.env` file inside the `backend/` folder:
 ```
-ANTHROPIC_API_KEY=sk-ant-...
+ANTHROPIC_API_KEY=your_api_key_here
 ```
 
-> The key is read by `config.py` via `python-dotenv`. It is never hard-coded in the source.
-
-### 4. Start the backend
-
+**4. Run the server | הרצת השרת**
 ```bash
-# inside backend/ with venv active
-uvicorn main:app --reload
+py -m uvicorn main:app --reload
 ```
 
-Server runs at **http://127.0.0.1:8000**
-
-### 5. Open the frontend
-
-Open `frontend/index.html` directly in a browser (no build step needed).
+The server will be available at: `http://127.0.0.1:8000`
 
 ---
 
-## Running with Docker
+## 🔑 Environment Variables | משתני סביבה
 
-### Build and start everything
-
-```bash
-docker-compose up --build
-```
-
-- Backend: http://localhost:8000
-- Frontend: http://localhost:8080
-
-Set your API key in `docker-compose.yml` under `environment`, or pass it at runtime:
-
-```bash
-ANTHROPIC_API_KEY=sk-ant-... docker-compose up --build
-```
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `ANTHROPIC_API_KEY` | Your Anthropic API key from console.anthropic.com | ✅ Yes |
 
 ---
 
-## Running Tests
+## 🚀 API Endpoints | נקודות קצה
 
-```bash
-cd backend
-python -m pytest tests/ -v
-```
+### POST /ask
+Accepts a student question and returns an AI-generated answer.
 
-Expected output: **31 passed**
-
-```
-tests/test_ai.py        10 tests  — classify_intent, generate_answer (Claude mocked)
-tests/test_prompts.py    9 tests  — prompt strings and intent categories
-tests/test_routes.py    12 tests  — FastAPI endpoints (AI mocked)
-```
-
----
-
-## Environment Variables
-
-| Variable | Required | Description |
-|---|---|---|
-| `ANTHROPIC_API_KEY` | Yes | Your Claude API key from console.anthropic.com |
-
----
-
-## API Reference
-
-### `POST /ask`
-
-Request:
+**Request:**
 ```json
 {
   "question": "When is the Algorithms exam?",
@@ -163,55 +114,88 @@ Request:
 }
 ```
 
-`prompt_version`: `"v1"` (structured, default) or `"v2"` (minimal, exam dates only)
-
-Response:
+**Response:**
 ```json
 {
   "question": "When is the Algorithms exam?",
   "intent": "exam_info",
-  "answer": "The Algorithms final exam is on April 17, 2026 at 09:00 in Hall 3.",
+  "answer": "The Algorithms exam is on April 17, 2026 at 09:00 in Hall 3.",
   "is_fallback": false,
-  "response_time_seconds": 1.62
+  "response_time_seconds": 1.23
 }
 ```
 
-### `GET /health`
-
-Returns `{"status": "ok"}` — use this to verify the server is running.
-
----
-
-## Intent Categories
-
-The assistant classifies every question into one of six categories:
-
-| Category | Example question |
-|---|---|
-| `lecturer_info` | "What are Dr. Cohen's office hours?" |
-| `exam_info` | "When is the Algorithms exam?" |
-| `general_info` | "What are the library hours?" |
-| `office_location` | "Where is the CS department?" |
-| `course_staff` | "Who teaches Database Systems?" |
-| `technical_issue` | "The WiFi isn't working" |
+### GET /health
+Returns server status.
+```json
+{"status": "ok"}
+```
 
 ---
 
-## Fallback Mechanism
+## 🐳 Docker
 
-When Claude cannot answer from the provided campus data, it responds with `FALLBACK:`.
-`ai.py` detects this prefix and returns a standard message with `is_fallback: true`:
+Build and run the entire system with one command:
+
+```bash
+ANTHROPIC_API_KEY=sk-ant-... docker-compose up --build
+```
+
+- Backend: http://localhost:8000
+- Frontend: http://localhost:8080
+
+The Dockerfile uses a **multi-stage build** to keep the image small.
+
+---
+
+## 🧪 Running Tests | הרצת בדיקות
+
+```bash
+cd backend
+py -m pytest tests/ -v
+```
+
+Expected output | פלט צפוי:
+```
+31 passed in 2.25s ✅
+```
+
+---
+
+## 🗄️ Database | מסד נתונים
+
+The system uses a local **SQLite** database (`campus.db`) that is created automatically on first run and seeded with data from `mock_data.py`.
+
+המערכת משתמשת במסד נתונים **SQLite** מקומי שנוצר אוטומטית בהרצה הראשונה.
+
+**Tables | טבלאות:**
+- `lecturers` — 5 lecturers with office hours and contact info
+- `exams` — 10 exams (final and midterm)
+- `faqs` — 13 FAQ entries covering common campus questions
+
+---
+
+## 🛡️ Fallback Mechanism | מנגנון גיבוי
+
+When Claude cannot answer from the campus data, it responds with `FALLBACK:`.
+`ai.py` detects this prefix and returns a safe standard message instead of an incorrect answer, with `is_fallback: true` in the response.
 
 > *"I'm not sure I have the right information for that. I can help you with lecturer info, exam schedules, office locations, course staff, technical issues, and general campus questions."*
 
 ---
 
-## Logs
+## 🤖 AI Prompts | פרומפטים
 
-All requests and responses are written to `backend/logs/ai.log`:
+The system supports two prompt versions:
 
-```
-2026-03-11 14:32:01  INTENT   question='When is the exam?' intent='exam_info'
-2026-03-11 14:32:02  TIMING   response_time=1.62s
-2026-03-11 14:32:02  RESULT   fallback=False
-```
+| Version | Description |
+|---------|-------------|
+| V1 | Full structured prompt with all campus data |
+| V2 | Minimal prompt for comparison and testing |
+
+---
+
+## 👨‍💻 Author | מחבר
+
+Built by **Sliman** as part of the Smart Campus Assistant project.
+Model used: `claude-haiku-4-5` via Anthropic API.

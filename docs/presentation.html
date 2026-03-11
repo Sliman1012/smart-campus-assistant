@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Campus Assistant — מצגת</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/theme/night.min.css" />
+<style>
+  :root { --blue: #4f8ef7; --green: #2ecc71; --orange: #f39c12; --red: #e74c3c; --gray: #95a5a6; }
+  .reveal { font-family: 'Segoe UI', Arial, sans-serif; }
+  .reveal h1 { font-size: 2em; color: var(--blue); }
+  .reveal h2 { font-size: 1.4em; color: var(--blue); border-bottom: 2px solid var(--blue); padding-bottom: 8px; margin-bottom: 20px; }
+  .reveal h3 { color: var(--orange); font-size: 1.1em; }
+  .reveal p, .reveal li { font-size: 0.75em; line-height: 1.6; }
+  .reveal ul { list-style: none; padding: 0; }
+  .reveal ul li::before { content: "◆ "; color: var(--blue); }
+  .subtitle { color: var(--gray); font-size: 0.8em !important; margin-top: 10px; }
+  .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.6em; font-weight: bold; margin: 3px; }
+  .badge-blue { background: var(--blue); color: white; }
+  .badge-green { background: var(--green); color: white; }
+  .badge-orange { background: var(--orange); color: white; }
+  .badge-red { background: var(--red); color: white; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: right; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; text-align: center; }
+  .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(79,142,247,0.3); border-radius: 10px; padding: 15px; }
+  .card h3 { margin: 0 0 8px 0; }
+  .stat { font-size: 2em; font-weight: bold; color: var(--green); }
+  .stat-label { font-size: 0.65em; color: var(--gray); }
+  .flow { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 15px 0; }
+  .flow-box { background: rgba(79,142,247,0.2); border: 1px solid var(--blue); border-radius: 8px; padding: 8px 14px; font-size: 0.6em; }
+  .flow-arrow { color: var(--blue); font-size: 1.2em; }
+  .code-block { background: #1a1a2e; border-left: 3px solid var(--blue); padding: 12px; border-radius: 5px; font-family: monospace; font-size: 0.55em; text-align: left; direction: ltr; white-space: pre; }
+  .highlight { color: var(--green); font-weight: bold; }
+  .warn { color: var(--red); font-weight: bold; }
+  .tick { color: var(--green); }
+  .timeline { text-align: right; }
+  .timeline-item { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-size: 0.68em; }
+  .timeline-time { color: var(--orange); font-weight: bold; min-width: 55px; text-align: left; direction: ltr; }
+  table { font-size: 0.6em; border-collapse: collapse; width: 100%; }
+  th { background: rgba(79,142,247,0.3); padding: 8px; }
+  td { padding: 7px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .reveal section { text-align: right; }
+  .ltr { direction: ltr; text-align: left; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══ SLIDE 1 — Title ═══ -->
+<section>
+  <br><br>
+  <h1>🎓 Smart Campus Assistant</h1>
+  <p class="subtitle">סייען קמפוס חכם מבוסס בינה מלאכותית</p>
+  <br>
+  <div>
+    <span class="badge badge-blue">FastAPI</span>
+    <span class="badge badge-green">Claude AI</span>
+    <span class="badge badge-orange">Python</span>
+    <span class="badge badge-blue">SQLite</span>
+    <span class="badge badge-green">Docker</span>
+  </div>
+  <br>
+  <p class="subtitle">Sliman | מרץ 2026</p>
+</section>
+
+<!-- ═══ SLIDE 2 — Problem ═══ -->
+<section>
+  <h2>🎯 הבעיה שפתרנו</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>❌ לפני</h3>
+      <ul>
+        <li>סטודנט שואל "מתי הבחינה?"</li>
+        <li>צריך לחפש באתר האוניברסיטה</li>
+        <li>מחכה לתגובה במייל</li>
+        <li>הולך פיזית למזכירות</li>
+        <li>מבזבז זמן יקר</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>✅ אחרי</h3>
+      <ul>
+        <li>שואל בצ'אט בטבעי</li>
+        <li>מקבל תשובה תוך 1.6 שניות</li>
+        <li>זמין 24/7</li>
+        <li>עברית, אנגלית — הכל עובד</li>
+        <li>מידע מדויק ומאומת</li>
+      </ul>
+    </div>
+  </div>
+  <br>
+  <p class="subtitle">📌 שאלות נפוצות: מרצים • מבחנים • משרדים • בעיות טכניות</p>
+</section>
+
+<!-- ═══ SLIDE 3 — Architecture ═══ -->
+<section>
+  <h2>🏗️ ארכיטקטורה</h2>
+  <div class="flow">
+    <div class="flow-box">🌐 Frontend<br>HTML + JS</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">⚡ FastAPI<br>routes.py</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">🤖 ai.py<br>Claude API</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">🗄️ SQLite<br>campus.db</div>
+  </div>
+  <div class="grid2" style="margin-top:15px">
+    <div class="card">
+      <h3>Backend</h3>
+      <ul>
+        <li><span class="highlight">main.py</span> — נקודת כניסה</li>
+        <li><span class="highlight">routes.py</span> — POST /ask</li>
+        <li><span class="highlight">ai.py</span> — Claude API calls</li>
+        <li><span class="highlight">prompts.py</span> — system prompts</li>
+        <li><span class="highlight">models.py</span> — validation</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>נתונים</h3>
+      <ul>
+        <li>5 מרצים עם שעות קבלה</li>
+        <li>10 מבחנים (גמר + אמצע)</li>
+        <li>13 שאלות FAQ</li>
+        <li>מסד SQLite מקומי</li>
+        <li>לוג אוטומטי לכל בקשה</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 4 — AI Service ═══ -->
+<section>
+  <h2>🤖 שירות הבינה המלאכותית</h2>
+  <p>כל בקשה עוברת שני שלבים:</p>
+  <div class="grid2" style="margin-top:10px">
+    <div class="card">
+      <h3>שלב 1 — סיווג</h3>
+      <p><code>classify_intent()</code></p>
+      <ul>
+        <li>lecturer_info</li>
+        <li>exam_info</li>
+        <li>general_info</li>
+        <li>office_location</li>
+        <li>course_staff</li>
+        <li>technical_issue</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>שלב 2 — תשובה</h3>
+      <p><code>generate_answer()</code></p>
+      <ul>
+        <li>Claude מקבל את כל נתוני הקמפוס</li>
+        <li>עונה רק על פי הנתונים</li>
+        <li>אם לא יודע → FALLBACK:</li>
+        <li>זמן ממוצע: 1.61 שניות</li>
+        <li>מודל: claude-haiku-4-5</li>
+      </ul>
+    </div>
+  </div>
+  <div class="code-block" style="margin-top:12px">POST /ask  →  { "question": "מתי בחינת אלגוריתמים?", "prompt_version": "v1" }
+           ←  { "intent": "exam_info", "answer": "17 אפריל 2026, 09:00, אולם 3", "is_fallback": false }</div>
+</section>
+
+<!-- ═══ SLIDE 5 — Prompt Engineering ═══ -->
+<section>
+  <h2>🧠 הנדסת הנחיות — Prompt Engineering</h2>
+  <p>בדקנו שתי גרסאות של system prompt על אותן שאלות:</p>
+  <table>
+    <tr>
+      <th>קריטריון</th>
+      <th>V1 — מובנה</th>
+      <th>V2 — מינימלי</th>
+    </tr>
+    <tr>
+      <td>תיאור</td>
+      <td>כל נתוני הקמפוס + הוראות מפורטות</td>
+      <td>נתוני מבחנים בלבד, קצר</td>
+    </tr>
+    <tr>
+      <td>שלמות תשובה</td>
+      <td class="tick">✅ גבוהה — כולל כל הפרטים</td>
+      <td>⚠️ בינונית — חסר מידע קשר</td>
+    </tr>
+    <tr>
+      <td>קריאות</td>
+      <td class="tick">✅ מפורמט, קל לסריקה</td>
+      <td>⚠️ צפוף, משפט אחד</td>
+    </tr>
+    <tr>
+      <td>עלות tokens</td>
+      <td>⚠️ גבוהה יותר</td>
+      <td class="tick">✅ נמוכה</td>
+    </tr>
+    <tr>
+      <td>מתאים ל</td>
+      <td class="tick">✅ ממשק משתמש (Chat UI)</td>
+      <td>API integrations</td>
+    </tr>
+  </table>
+  <br>
+  <p><span class="highlight">מסקנה:</span> V1 עדיף לממשק הסטודנט. V2 שימושי לאינטגרציות.</p>
+</section>
+
+<!-- ═══ SLIDE 6 — Fallback ═══ -->
+<section>
+  <h2>🛡️ מנגנון גיבוי — Fallback</h2>
+  <p>כשהמערכת לא בטוחה — היא אומרת זאת במקום לטעות:</p>
+  <div class="flow" style="margin: 15px 0">
+    <div class="flow-box">שאלה נכנסת</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box">Claude מנסה לענות</div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-box warn">מתחיל ב-FALLBACK:?</div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>✅ לא — תשובה רגילה</h3>
+      <p>is_fallback = false<br>התשובה מוצגת לסטודנט</p>
+    </div>
+    <div class="card">
+      <h3>⚠️ כן — גיבוי</h3>
+      <p>is_fallback = true<br>"אין לי מידע על כך..."</p>
+    </div>
+  </div>
+  <br>
+  <div class="card">
+    <h3>3 מקרי כישלון שניתחנו</h3>
+    <ul style="columns: 3; column-gap: 20px;">
+      <li>שאלה מחוץ לתחום (WiFi)</li>
+      <li>שאלה עמומה ("מתי הבחינה?")</li>
+      <li>קלט בעברית → תשובה בעברית</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 7 — Tests ═══ -->
+<section>
+  <h2>🧪 בדיקות — Unit Tests</h2>
+  <div class="grid3">
+    <div class="card">
+      <div class="stat">10</div>
+      <div class="stat-label">test_ai.py</div>
+      <p style="font-size:0.55em">classify_intent<br>generate_answer<br>Claude מדומה</p>
+    </div>
+    <div class="card">
+      <div class="stat">9</div>
+      <div class="stat-label">test_prompts.py</div>
+      <p style="font-size:0.55em">system prompt<br>intent categories<br>FALLBACK prefix</p>
+    </div>
+    <div class="card">
+      <div class="stat">12</div>
+      <div class="stat-label">test_routes.py</div>
+      <p style="font-size:0.55em">FastAPI endpoints<br>validation errors<br>edge cases</p>
+    </div>
+  </div>
+  <div class="code-block" style="margin-top: 15px">
+$ cd backend && py -m pytest tests/ -v
+
+tests/test_ai.py       10 passed
+tests/test_prompts.py   9 passed
+tests/test_routes.py   12 passed
+
+========= 31 passed in 1.68s =========</div>
+  <p style="margin-top:10px"><span class="tick">✅</span> כל הבדיקות רצות ללא API call אמיתי — מהירות ולא עולות כסף</p>
+</section>
+
+<!-- ═══ SLIDE 8 — Results ═══ -->
+<section>
+  <h2>📊 תוצאות ומדדים</h2>
+  <div class="grid2">
+    <div>
+      <h3>דיוק על סט הבדיקה</h3>
+      <table>
+        <tr><th>שאלה</th><th>נכון?</th><th>זמן</th></tr>
+        <tr><td>שעות קבלה ד"ר כהן</td><td class="tick">✅</td><td>1.84s</td></tr>
+        <tr><td>מבחן אלגוריתמים</td><td class="tick">✅</td><td>1.62s</td></tr>
+        <tr><td>מי מלמד מסד נתונים?</td><td class="tick">✅</td><td>1.71s</td></tr>
+        <tr><td>ספריה — שעות פתיחה</td><td class="tick">✅</td><td>1.48s</td></tr>
+        <tr><td>כיצד נרשמים לקורסים?</td><td class="tick">✅</td><td>1.44s</td></tr>
+      </table>
+    </div>
+    <div>
+      <br>
+      <div class="card" style="text-align:center; margin-bottom:10px">
+        <div class="stat">100%</div>
+        <div class="stat-label">דיוק על 10 שאלות הבדיקה</div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="stat">1.61s</div>
+        <div class="stat-label">זמן תגובה ממוצע</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 9 — Infrastructure ═══ -->
+<section>
+  <h2>🚀 תשתיות ופריסה</h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>🐳 Docker</h3>
+      <ul style="text-align:right">
+        <li>Multi-stage build</li>
+        <li>תמונה קטנה ומאובטחת</li>
+        <li>docker-compose</li>
+        <li>Backend + Frontend</li>
+        <li>פקודה אחת להרצה</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🔗 GitHub</h3>
+      <ul style="text-align:right">
+        <li>קוד מנוהל ב-Git</li>
+        <li>.gitignore מגן על ה-API key</li>
+        <li>Commit history</li>
+        <li>Public repository</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📁 מבנה</h3>
+      <ul style="text-align:right">
+        <li>backend/</li>
+        <li>frontend/</li>
+        <li>docs/</li>
+        <li>README מלא</li>
+        <li>requirements.txt</li>
+      </ul>
+    </div>
+  </div>
+  <br>
+  <div class="code-block ltr">docker-compose up --build
+# → Backend:  http://localhost:8000
+# → Frontend: http://localhost:8080</div>
+</section>
+
+<!-- ═══ SLIDE 10 — Demo ═══ -->
+<section>
+  <h2>🎬 הדגמה חיה</h2>
+  <br>
+  <div class="grid2">
+    <div>
+      <h3>שאלות לדגים</h3>
+      <ul>
+        <li>מה שעות הקבלה של ד"ר כהן?</li>
+        <li>מתי בחינת אלגוריתמים?</li>
+        <li>מי מלמד מסדי נתונים?</li>
+        <li>מה שעות הספרייה?</li>
+        <li>מה בירת צרפת? ← fallback</li>
+      </ul>
+    </div>
+    <div>
+      <h3>מה להראות</h3>
+      <ul>
+        <li>ממשק הצ'אט</li>
+        <li>badge של intent</li>
+        <li>זמן תגובה</li>
+        <li>מעבר V1 ↔ V2</li>
+        <li>הודעת fallback</li>
+      </ul>
+    </div>
+  </div>
+  <br>
+  <div class="card" style="text-align:center">
+    <p><strong>github.com/Sliman1012/smart-campus-assistant</strong></p>
+  </div>
+</section>
+
+<!-- ═══ SLIDE 11 — Summary ═══ -->
+<section>
+  <h2>✅ סיכום</h2>
+  <div class="grid3" style="margin-top: 15px">
+    <div class="card" style="text-align:center">
+      <h3>🤖 AI</h3>
+      <ul style="text-align:right">
+        <li>Claude API</li>
+        <li>6 קטגוריות</li>
+        <li>2 גרסאות prompt</li>
+        <li>Fallback mechanism</li>
+        <li>100% דיוק</li>
+      </ul>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>💻 קוד</h3>
+      <ul style="text-align:right">
+        <li>FastAPI backend</li>
+        <li>31 unit tests</li>
+        <li>מודולרי ומתועד</li>
+        <li>טיפול בשגיאות</li>
+        <li>לוג אוטומטי</li>
+      </ul>
+    </div>
+    <div class="card" style="text-align:center">
+      <h3>🚀 תשתית</h3>
+      <ul style="text-align:right">
+        <li>Docker multi-stage</li>
+        <li>GitHub repo</li>
+        <li>README מלא</li>
+        <li>ניהול סודות</li>
+        <li>.gitignore</li>
+      </ul>
+    </div>
+  </div>
+  <br>
+  <h3 style="text-align:center; color: var(--green)">תודה! שאלות?</h3>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: 'slide',
+    transitionSpeed: 'fast',
+    controls: true,
+    progress: true,
+    rtl: true,
+  });
+</script>
+</body>
+</html>
